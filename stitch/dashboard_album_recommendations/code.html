@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1db954",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#122017",
+                        "surface-dark": "#1a2e21",
+                        "accent-dark": "#264531"
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Spline Sans', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #264531;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 flex-shrink-0 bg-background-light dark:bg-background-dark border-r border-slate-200 dark:border-accent-dark flex flex-col">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="bg-primary rounded-lg p-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-background-dark font-bold">equalizer</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">AlbumPulse</h1>
+<p class="text-xs font-medium text-primary uppercase tracking-wider">Premium</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-accent-dark/50 transition-colors" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-sm font-medium">Favorites</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-accent-dark/50 transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-sm font-medium">History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-accent-dark/50 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-10">
+<h3 class="px-3 text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4">Your Playlists</h3>
+<div class="space-y-1">
+<a class="block px-3 py-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">Morning Coffee Mix</a>
+<a class="block px-3 py-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">Late Night Synth</a>
+<a class="block px-3 py-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary transition-colors" href="#">Deep Focus Work</a>
+</div>
+</div>
+</div>
+<div class="mt-auto p-4 border-t border-slate-200 dark:border-accent-dark">
+<div class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-accent-dark/30 transition-colors cursor-pointer">
+<div class="size-10 rounded-full bg-cover bg-center border-2 border-primary/20" data-alt="User profile avatar close up" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBMU2O7NNB57saukRL2NC0282xfKel4WysKJZpeCnhKUj7ecjUXgjkB8UPPQa3k8RhlkPhXEs3ZaoFW7fS5AdG4PNib4aURji0buY11aJzP8fJNIqDp9tzMMZ8sh3jqsqyLUhotS-fauLSoUSljvOHQdnSdcAxAy6cwnvU_JjM-d_6fwSzToF-6j_OfPoCPLlvQVFeuWammNYmhBiNlZLAls3DjB6eB8UnNPDV0G2M0tjE8g9q531UYR5dBnH_uBeRJq8b_yEwA6SdJ')"></div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-bold truncate">Alex Rivera</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 truncate">alex@albumpulse.io</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto custom-scrollbar bg-slate-50 dark:bg-background-dark/50">
+<!-- Header Section -->
+<header class="sticky top-0 z-10 bg-slate-50/80 dark:bg-background-dark/80 backdrop-blur-md px-8 py-6 flex items-center justify-between border-b border-slate-200 dark:border-accent-dark/30">
+<div class="flex-1 max-w-xl relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-white dark:bg-surface-dark border-slate-200 dark:border-accent-dark rounded-xl py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Search for albums, artists, or moods..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="size-10 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-200 dark:hover:bg-accent-dark transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="bg-primary hover:bg-primary/90 text-background-dark px-5 py-2.5 rounded-full text-sm font-bold flex items-center gap-2 transition-transform active:scale-95 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+                        Upgrade
+                    </button>
+</div>
+</header>
+<div class="p-8 max-w-7xl mx-auto">
+<!-- Welcome Section -->
+<div class="mb-10">
+<h2 class="text-3xl font-black text-slate-900 dark:text-slate-100 mb-2">Good evening, Alex</h2>
+<p class="text-slate-500 dark:text-slate-400">Your music ecosystem is evolving. Here's what we found for you today.</p>
+</div>
+<!-- Recommendation Run Section -->
+<section class="mb-12">
+<div class="flex items-end justify-between mb-8">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+<h3 class="text-xl font-bold tracking-tight">Recommendation Run</h3>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400">Fresh picks based on your listening habits across all platforms</p>
+</div>
+<button class="flex items-center gap-2 px-6 py-3 bg-accent-dark hover:bg-primary/20 text-primary border border-primary/30 rounded-xl text-sm font-bold transition-all hover:shadow-[0_0_20px_rgba(29,185,84,0.15)]">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+                            Generate New Recommendations
+                        </button>
+</div>
+<!-- Album Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+<!-- Card 1 -->
+<div class="group bg-white dark:bg-surface-dark p-4 rounded-2xl border border-slate-200 dark:border-accent-dark/50 hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-xl dark:hover:shadow-primary/5">
+<div class="relative aspect-square mb-4 overflow-hidden rounded-xl">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Album cover art with neon abstract shapes" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDdRF9pp7mpEDmiAr_rCIeGhEiCSy9ggb2CNaIf2hPCwWfKj43F65g7Ai9YHmbKMkXVUD1CYnqZn10zmTQdTGm02Rr-Gs0eILxkfaTf0l6bueX1PzEJE4QrRHTL_FpsbI-dGFcD66-3PemN8aDIcB55u9tGkAw_3v7NwZb_l5LN2HhUT6w1nRNpgDPehib9hWr4FG6AHQDouPaHkhdjiExDNWwWIrzEYV7JQqUba-jn-CDZvbx3vRGng8MnrJMnnUsG8Vp1zdDMKX5E')"></div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="size-14 rounded-full bg-primary text-background-dark flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-transform">
+<span class="material-symbols-outlined text-3xl font-fill">play_arrow</span>
+</button>
+</div>
+</div>
+<div class="space-y-1">
+<h4 class="font-bold text-slate-900 dark:text-slate-100 truncate group-hover:text-primary transition-colors">Midnight City</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400">M83 • 2011</p>
+<div class="pt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">Based on your top artist</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-white dark:bg-surface-dark p-4 rounded-2xl border border-slate-200 dark:border-accent-dark/50 hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-xl dark:hover:shadow-primary/5">
+<div class="relative aspect-square mb-4 overflow-hidden rounded-xl">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Sleek minimalist album cover with monochrome geometry" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAq-g-NkXJciYEPbaffJwRcdSblIIrE9_hTuM6q5kE9ls6OH64KdpOmKcL9Zh-nQQaO3y4YiA6381wuUk9TRGBWhJl-RTJPlXwto9ADpPD_c5XMbTu7MH649ctKQ98GniNwlANOe7OfrDTwEdA5ZkSC9nJCUNWp438udUwKqFdF2tTBDplOzS2V83c79glIpDND4ma4yrNmZpMhUI0IngyZMM9kUtq_-ScGFBEMXeefzVBKgoduXltk_D1sc64ugth-eQgkKrE46Imi')"></div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="size-14 rounded-full bg-primary text-background-dark flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-transform">
+<span class="material-symbols-outlined text-3xl font-fill">play_arrow</span>
+</button>
+</div>
+</div>
+<div class="space-y-1">
+<h4 class="font-bold text-slate-900 dark:text-slate-100 truncate group-hover:text-primary transition-colors">Lunar Echoes</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400">The XX • 2023</p>
+<div class="pt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-200 dark:bg-accent-dark text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-accent-dark/50">Recently played</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-white dark:bg-surface-dark p-4 rounded-2xl border border-slate-200 dark:border-accent-dark/50 hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-xl dark:hover:shadow-primary/5">
+<div class="relative aspect-square mb-4 overflow-hidden rounded-xl">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Vibrant colorful soul music album cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCV1tABUnfa2446urKEWDlyul-a2pqIbOs0N0SM_isIOdQc-lnKdkcpkQ3kP98AXYzSrBVvBlKpo2rx6EPVSgADmP0l_zYinw6DAxtFbhT_2JFkDXG31Yo0oVGZlGsWCb0dTgzHbtrBa4AnVTGenJXDfCPzivUqybNaukZJJszsettAs99yFpWwFfqKG5YuSSyWsKk6J6W2sbooHgDNhrfXm2d2jHJ8mxn-aySovGMYi9q01Vh4B4x20vw6tUVG10bejYAxCY0PiwRb')"></div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="size-14 rounded-full bg-primary text-background-dark flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-transform">
+<span class="material-symbols-outlined text-3xl font-fill">play_arrow</span>
+</button>
+</div>
+</div>
+<div class="space-y-1">
+<h4 class="font-bold text-slate-900 dark:text-slate-100 truncate group-hover:text-primary transition-colors">Neon Soul</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400">Leon Bridges • 2021</p>
+<div class="pt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">Similar to favorites</span>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group bg-white dark:bg-surface-dark p-4 rounded-2xl border border-slate-200 dark:border-accent-dark/50 hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-xl dark:hover:shadow-primary/5">
+<div class="relative aspect-square mb-4 overflow-hidden rounded-xl">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Dark gritty rock album cover with thunder aesthetic" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDjd31FrJYeRCqz0If1gU2Er6q_IBC6x0uV80iAEumVHLvBSmjAaAm9gYRBa6zPCF3_V-TPXzB1oM58x_x--v1kF1qcSj7hzg7LBJYd3JFLT936-EvoYrsHHGcAPfhnUVIKuhzai1tv_UrVRsYHEOFF5WDdIxE_F3iPWFHfcJwJntyq2QiPtP7MXmWM5SdEWtwV9dgDrzs88zm9XhD0ax8BdIatel6zwMA5L_LhrJXh2M6tlXpTy47lNNT0Tr8MDX6LcFhXwsLpcEpX')"></div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="size-14 rounded-full bg-primary text-background-dark flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-transform">
+<span class="material-symbols-outlined text-3xl font-fill">play_arrow</span>
+</button>
+</div>
+</div>
+<div class="space-y-1">
+<h4 class="font-bold text-slate-900 dark:text-slate-100 truncate group-hover:text-primary transition-colors">Velvet Thunder</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400">The Black Keys • 2024</p>
+<div class="pt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-200 dark:bg-accent-dark text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-accent-dark/50">New release for you</span>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group bg-white dark:bg-surface-dark p-4 rounded-2xl border border-slate-200 dark:border-accent-dark/50 hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-xl dark:hover:shadow-primary/5 lg:hidden xl:block">
+<div class="relative aspect-square mb-4 overflow-hidden rounded-xl">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Dreamy synthwave sunset album cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCuLRoa-FZOnCoOS6lCdVR-zX14_FY43khgE23S6hADMN3xFmzcmyaWvdfxj1SiycIzRng9VQ6k4v57jYXd08VA4Y-ioYS4Hoz75UCMxNLOK9_zbOjxTD7TxKEmZ5aOAwvbedqKF_K7cpQknMj2-3MRRMo65_zCaBW1tE023XifpOp56bwPxG30OZ2dhrO9juGeraPxuIOnq1hw7cymhvIbSdE2TlgWGUalj54ZzqGJ4ymXwfL2OKuEHVksq7be81O5MeLXaDZSqYIQ')"></div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="size-14 rounded-full bg-primary text-background-dark flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-transform">
+<span class="material-symbols-outlined text-3xl font-fill">play_arrow</span>
+</button>
+</div>
+</div>
+<div class="space-y-1">
+<h4 class="font-bold text-slate-900 dark:text-slate-100 truncate group-hover:text-primary transition-colors">Retro Future</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400">Com Truise • 2022</p>
+<div class="pt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">Forgotten gem</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section>
+<h3 class="text-[22px] font-bold tracking-tight mb-6">Your Pulse Stats</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="flex flex-col gap-2 rounded-2xl p-8 bg-white dark:bg-surface-dark border border-slate-200 dark:border-accent-dark/50 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<p class="text-slate-500 dark:text-slate-400 font-medium">Albums Discovered</p>
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+</div>
+<div class="flex items-baseline gap-2">
+<p class="text-3xl font-black">124</p>
+<p class="text-[#0bda43] text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                                    12%
+                                </p>
+</div>
+<div class="w-full bg-slate-100 dark:bg-accent-dark h-1.5 rounded-full mt-4 overflow-hidden">
+<div class="bg-primary h-full w-[65%] rounded-full"></div>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-2xl p-8 bg-white dark:bg-surface-dark border border-slate-200 dark:border-accent-dark/50 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<p class="text-slate-500 dark:text-slate-400 font-medium">Listening Time</p>
+<span class="material-symbols-outlined text-primary">schedule</span>
+</div>
+<div class="flex items-baseline gap-2">
+<p class="text-3xl font-black">48h</p>
+<p class="text-[#0bda43] text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                                    5%
+                                </p>
+</div>
+<div class="w-full bg-slate-100 dark:bg-accent-dark h-1.5 rounded-full mt-4 overflow-hidden">
+<div class="bg-primary h-full w-[42%] rounded-full"></div>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-2xl p-8 bg-white dark:bg-surface-dark border border-slate-200 dark:border-accent-dark/50 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<p class="text-slate-500 dark:text-slate-400 font-medium">Top Genre</p>
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div class="flex items-baseline gap-2">
+<p class="text-3xl font-black">Synthwave</p>
+</div>
+<div class="flex items-center gap-1 mt-4">
+<div class="size-2 rounded-full bg-primary/80"></div>
+<div class="size-2 rounded-full bg-primary/60"></div>
+<div class="size-2 rounded-full bg-primary/40"></div>
+<p class="text-xs text-slate-500 dark:text-slate-400 ml-2">8 new albums in this genre</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

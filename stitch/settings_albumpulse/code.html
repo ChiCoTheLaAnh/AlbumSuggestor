@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AlbumPulse - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1db954",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#122017",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Spline Sans', sans-serif; }
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            background: #264531;
+            outline: none;
+            border-radius: 2px;
+        }
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #1db954;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-72 bg-background-light dark:bg-[#0b140e] border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between p-6">
+<div class="flex flex-col gap-8">
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<div class="size-10 bg-primary rounded-xl flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined font-bold">album</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">AlbumPulse</h1>
+</div>
+<!-- Nav Links -->
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-sm font-medium">Discover</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-sm font-medium">Favorites</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-sm font-medium">History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/20 text-primary border border-primary/20" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Upgrade/Profile Footer -->
+<div class="flex flex-col gap-4">
+<div class="p-4 bg-primary/10 border border-primary/20 rounded-xl">
+<p class="text-xs font-bold text-primary uppercase tracking-wider mb-1">Premium</p>
+<p class="text-sm text-slate-300 mb-3">Get unlimited skips and high fidelity audio.</p>
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark text-xs font-bold py-2 rounded-lg transition-colors uppercase tracking-widest">
+                        Upgrade Now
+                    </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-8 md:p-12">
+<div class="max-w-3xl mx-auto">
+<header class="mb-10">
+<h2 class="text-4xl font-black text-slate-900 dark:text-white tracking-tight">Settings</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-2">Manage your account preferences and application settings.</p>
+</header>
+<div class="space-y-12">
+<!-- Profile Section -->
+<section>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person</span>
+                            Profile
+                        </h3>
+<div class="bg-white dark:bg-[#1a2e21] border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+<div class="flex flex-col @[520px]:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-5">
+<div class="size-20 rounded-full border-2 border-primary/30 p-1">
+<img alt="Alex Reed" class="size-full rounded-full object-cover" data-alt="Professional headshot of Alex Reed for profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZzwuMmPDj0ITRudbM833SAs9-Kqb7tLIo3j6yPlAbE5wfZP2nAWGW6nzsZm2CaicMYjeuiJwfrDzNDih5vigS9OXLDJBbx4P1hsh1IU9EZgL5zhSm--Lwjwpr2dWFxvuLgADfIZvT6z980q1I7Gd5UyPqWDqK16WQ30z5DTcidYb1NNnLBRVOYilQ4rxnYpmH7ieWphNOr0KzqE7SZMrCD3vCunjFBR-W8qHHI_3njeyvFJBCVbO6QodMM1Ry3sC1RxiMNFyS3KEI"/>
+</div>
+<div>
+<p class="text-xl font-bold text-slate-900 dark:text-white leading-tight">Alex Reed</p>
+<p class="text-slate-500 dark:text-slate-400">alex.reed@example.com</p>
+</div>
+</div>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-red-500/10 hover:text-red-500 dark:hover:bg-red-500/20 text-slate-700 dark:text-slate-200 rounded-xl transition-all font-semibold text-sm">
+<span class="material-symbols-outlined text-lg">logout</span>
+                                    Log out
+                                </button>
+</div>
+</div>
+</section>
+<!-- Spotify Connection Section -->
+<section>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">sync</span>
+                            Spotify Connection
+                        </h3>
+<div class="bg-white dark:bg-[#1a2e21] border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="size-12 bg-[#1db954] rounded-full flex items-center justify-center text-white">
+<svg class="size-7" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.485 17.303c-.215.354-.675.466-1.03.251-2.864-1.748-6.468-2.144-10.716-1.173-.404.093-.81-.157-.903-.561-.093-.404.157-.81.561-.903 4.654-1.064 8.64-.613 11.838 1.336.353.216.465.676.25 1.05zm1.465-3.264c-.27.44-.847.578-1.287.308-3.279-2.015-8.28-2.599-12.16-1.42-.497.151-1.02-.128-1.17-.625-.15-.497.128-1.02.624-1.171 4.434-1.345 9.957-.69 13.7 1.605.44.27.579.847.309 1.287l-.016.016zm.126-3.41c-3.935-2.337-10.435-2.553-14.218-1.405-.603.183-1.243-.162-1.426-.765-.183-.603.162-1.243.765-1.426 4.34-1.318 11.516-1.06 16.05 1.631.543.322.72 1.026.398 1.569-.322.543-1.026.72-1.569.396z"></path></svg>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<p class="font-bold text-slate-900 dark:text-white leading-tight">Status:</p>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-primary/20 text-primary uppercase tracking-wide">Connected</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Last synced: 14 minutes ago</p>
+</div>
+</div>
+<button class="px-5 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                                    Disconnect
+                                </button>
+</div>
+</div>
+</section>
+<!-- Recommendation Tuning Section -->
+<section>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">tune</span>
+                            Recommendation Tuning
+                        </h3>
+<div class="bg-white dark:bg-[#1a2e21] border border-slate-200 dark:border-slate-800 rounded-2xl p-8 space-y-8">
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Preference: New Releases vs Classics</label>
+<span class="text-xs font-bold text-primary uppercase tracking-wider">Balanced</span>
+</div>
+<div class="relative pt-1">
+<input class="slider" max="100" min="0" type="range" value="50"/>
+<div class="flex justify-between mt-2">
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-tighter">New Releases</span>
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-tighter">Classics</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Genre Diversity</label>
+<span class="text-xs font-bold text-primary uppercase tracking-wider">High</span>
+</div>
+<div class="relative pt-1">
+<input class="slider" max="100" min="0" type="range" value="80"/>
+<div class="flex justify-between mt-2">
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-tighter">Focused</span>
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-tighter">Eclectic</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Appearance Section -->
+<section>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">palette</span>
+                            Appearance &amp; Content
+                        </h3>
+<div class="bg-white dark:bg-[#1a2e21] border border-slate-200 dark:border-slate-800 rounded-2xl divide-y divide-slate-200 dark:divide-slate-800">
+<!-- Toggle 1 -->
+<div class="p-6 flex items-center justify-between">
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Reduce Motion</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">Minimize animations across the interface.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Toggle 2 -->
+<div class="p-6 flex items-center justify-between">
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Explicit Content</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">Show songs with explicit lyrics in recommendations.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Account Danger Section -->
+<section class="pb-12">
+<div class="bg-red-500/5 border border-red-500/20 rounded-2xl p-6">
+<div class="flex flex-col @[520px]:flex-row justify-between items-center gap-6">
+<div>
+<h3 class="text-lg font-bold text-red-500 mb-1">Danger Zone</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400">Once you delete your account, there is no going back. Please be certain.</p>
+</div>
+<button class="w-full @[520px]:w-auto px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-bold transition-colors">
+                                    Delete Account
+                                </button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</body></html>

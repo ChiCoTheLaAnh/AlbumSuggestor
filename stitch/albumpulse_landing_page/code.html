@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1db954",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#122017",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Header / Navigation -->
+<header class="sticky top-0 z-50 w-full border-b border-slate-200/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-3xl">album</span>
+<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">AlbumPulse</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#features">Features</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#preview">Preview</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden sm:block text-sm font-medium hover:text-primary transition-colors">Log in</button>
+<button class="flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2 text-sm font-bold text-background-dark transition-transform hover:scale-105 active:scale-95">
+<span class="truncate">Get Started</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<!-- Hero Section -->
+<section class="relative flex min-h-[80vh] items-center justify-center overflow-hidden px-6 py-20">
+<div class="absolute inset-0 z-0">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/20 blur-[120px] rounded-full"></div>
+</div>
+<div class="relative z-10 mx-auto max-w-4xl text-center">
+<div class="mb-6 inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+                        Powered by Spotify Intelligence
+                    </div>
+<h1 class="mb-6 text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white md:text-7xl">
+                        Discover Your Next <span class="text-primary">Favorite Album</span>
+</h1>
+<p class="mx-auto mb-10 max-w-2xl text-lg text-slate-600 dark:text-slate-400 md:text-xl">
+                        Personalized album recommendations curated specifically for you, based on your unique Spotify listening habits and sonic profile.
+                    </p>
+<div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+<button class="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-primary px-8 text-lg font-bold text-background-dark transition-all hover:shadow-[0_0_20px_rgba(29,185,84,0.4)] sm:w-auto">
+<svg class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm5.508 17.302c-.216.354-.664.464-1.018.248-2.822-1.722-6.374-2.112-10.556-1.158-.404.092-.81-.158-.902-.562-.092-.404.158-.81.562-.902 4.576-1.046 8.514-.6 11.666 1.324.354.216.464.664.248 1.018zm1.472-3.256c-.272.442-.848.582-1.29.31-3.23-1.986-8.156-2.56-11.974-1.4c-.494.15-1.02-.128-1.17-.622-.15-.494.128-1.02.622-1.17 4.364-1.324 9.79-.672 13.502 1.612.442.272.582.848.31 1.29zm.126-3.4c-3.874-2.3-10.274-2.512-13.978-1.388-.594.18-1.23-.156-1.41-.75-.18-.594.156-1.23.75-1.41 4.258-1.294 11.332-1.036 15.794 1.612.534.318.708 1.014.39 1.548-.318.534-1.014.708-1.546.388z"></path>
+</svg>
+                            Connect with Spotify
+                        </button>
+</div>
+</div>
+</section>
+<!-- Features Section -->
+<section class="bg-slate-50 py-24 dark:bg-background-dark/50" id="features">
+<div class="mx-auto max-w-7xl px-6">
+<div class="mb-16 text-center">
+<h2 class="mb-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl">How AlbumPulse Works</h2>
+<p class="mx-auto max-w-2xl text-slate-600 dark:text-slate-400">Our intelligent engine deep-dives into your music library to find your next obsession.</p>
+</div>
+<div class="grid gap-8 md:grid-cols-3">
+<!-- Card 1 -->
+<div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:border-primary/40 dark:border-slate-800 dark:bg-background-dark">
+<div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+<span class="material-symbols-outlined">sync</span>
+</div>
+<h3 class="mb-3 text-xl font-bold dark:text-white">Sync signals</h3>
+<p class="text-slate-600 dark:text-slate-400">Securely connect your Spotify profile. We analyze your most-played tracks, artists, and saved albums to understand your taste profile.</p>
+</div>
+<!-- Card 2 -->
+<div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:border-primary/40 dark:border-slate-800 dark:bg-background-dark">
+<div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+<span class="material-symbols-outlined">insights</span>
+</div>
+<h3 class="mb-3 text-xl font-bold dark:text-white">Smart scoring</h3>
+<p class="text-slate-600 dark:text-slate-400">Our algorithm scans thousands of releases to find albums that match your current mood, vibe, and historical preferences.</p>
+</div>
+<!-- Card 3 -->
+<div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:border-primary/40 dark:border-slate-800 dark:bg-background-dark">
+<div class="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<h3 class="mb-3 text-xl font-bold dark:text-white">Save favorites</h3>
+<p class="text-slate-600 dark:text-slate-400">Easily browse your custom recommendations and add them to your Spotify library with a single click. Never lose a discovery.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Preview Section -->
+<section class="py-24" id="preview">
+<div class="mx-auto max-w-7xl px-6">
+<div class="mb-12 flex flex-col items-end justify-between gap-4 sm:flex-row sm:items-center">
+<div>
+<h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Recommended for You</h2>
+<p class="mt-2 text-slate-600 dark:text-slate-400">A sneak peek at the kinds of gems waiting for you.</p>
+</div>
+<a class="text-sm font-bold text-primary hover:underline" href="#">View more picks</a>
+</div>
+<div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+<!-- Album 1 -->
+<div class="group flex flex-col rounded-xl bg-slate-100 p-4 transition-all hover:bg-slate-200 dark:bg-slate-900/50 dark:hover:bg-slate-800/80">
+<div class="relative mb-4 aspect-square w-full overflow-hidden rounded-lg shadow-lg">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Dark abstract album cover art with neon lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ1uZqP5pnF7HbOGKeJ9Sy5JM4XLpw-5tYpCCmF9smX3ZrwmkmSv9oyipUnXX1cTeGHJYkVQz2CmGXwwVssQFNPmRkTSBCAfbsM0sXYDSxm-3I-y7jR-j_uotjgvqUR4vyAA-V_PA-GCXuD6Z1SmQClI35CQGgyFvz4s589jB2RNtLaXjw6EyN_gf_erw78ijs0boifvfrpWweh6gDQd1BHTa16MiDfqpCYHRCnr27Vrbvqk9VZU2J85NgveXGMpucJ2G07tx-KG_F"/>
+<button class="absolute bottom-3 right-3 flex h-10 w-10 translate-y-4 items-center justify-center rounded-full bg-primary text-background-dark opacity-0 shadow-xl transition-all group-hover:translate-y-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+</div>
+<h4 class="truncate font-bold dark:text-white">Midnight City</h4>
+<p class="truncate text-sm text-slate-500 dark:text-slate-400">The Midnight</p>
+</div>
+<!-- Album 2 -->
+<div class="group flex flex-col rounded-xl bg-slate-100 p-4 transition-all hover:bg-slate-200 dark:bg-slate-900/50 dark:hover:bg-slate-800/80">
+<div class="relative mb-4 aspect-square w-full overflow-hidden rounded-lg shadow-lg">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Vibrant colorful galaxy themed album cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqggn83F_NCU5GMZpy0HPS-rmoK4MCBPC8-hJZT5nAmXglPfHXFwSWJMl2VPy5OhraY-WBK_SKGSA3Sfc1aHxH7e-LrqK8ph6mwqwnqv7JH78gVtmCfiAf-w8nRbZzR0i2FMTzBWD7zIUmCUX5npZEYYrlyGg-tgL-0WcsFDtgNzrV04gt1vY0zUKhTnzfBgQj01hF7SFc4eXRcUN3OzHMW4N5b2QniP2Cb25zY5zgEJFe79iKLyIgS8KknL0hZVg976EnYHWeEzZm"/>
+<button class="absolute bottom-3 right-3 flex h-10 w-10 translate-y-4 items-center justify-center rounded-full bg-primary text-background-dark opacity-0 shadow-xl transition-all group-hover:translate-y-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+</div>
+<h4 class="truncate font-bold dark:text-white">Lunar Echoes</h4>
+<p class="truncate text-sm text-slate-500 dark:text-slate-400">Solaris</p>
+</div>
+<!-- Album 3 -->
+<div class="group flex flex-col rounded-xl bg-slate-100 p-4 transition-all hover:bg-slate-200 dark:bg-slate-900/50 dark:hover:bg-slate-800/80">
+<div class="relative mb-4 aspect-square w-full overflow-hidden rounded-lg shadow-lg">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Retro 80s aesthetic album cover with palm trees" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaXQObzC3cCyGJPo7tYFsE7YzZ-UQravordoeAa_aAsIU7ubamREMaBT019TM5keUugNk8jjd6BfhLMqKG-VhhHL6SkYPeK6DZNLXLr7JEFek7ul-FFVGaBUak41qc7s3SmU6SvnLGqiNJPJX3-Tm7xtIyBT8-Y_uHGKk9Az94AB14ntwWIUNjtnNi6W30Id0GTuTs9ZS8oJU6xx18_ogDPScqtI49DE13x01VBe6R3Vf2Wt6K-u09RWF-tojvFPRUE_3x50S-URFJ"/>
+<button class="absolute bottom-3 right-3 flex h-10 w-10 translate-y-4 items-center justify-center rounded-full bg-primary text-background-dark opacity-0 shadow-xl transition-all group-hover:translate-y-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+</div>
+<h4 class="truncate font-bold dark:text-white">Neon Dreams</h4>
+<p class="truncate text-sm text-slate-500 dark:text-slate-400">Retro Wave</p>
+</div>
+<!-- Album 4 -->
+<div class="group flex flex-col rounded-xl bg-slate-100 p-4 transition-all hover:bg-slate-200 dark:bg-slate-900/50 dark:hover:bg-slate-800/80">
+<div class="relative mb-4 aspect-square w-full overflow-hidden rounded-lg shadow-lg">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Deep blue underwater scene album cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAToMNwCG5lcc-OgdAlsvplbNfdWZTQFucqmbsIeYInG3sMdZyCfsVpYvIINfgOU0rb6ATAnOu8MLu61hBHfbsHqM1hmdSh3UM66ksXiEEeK7-4STmIqKNovFDRXrzUaHyjJQM55C0RJnYAx26HcI_R_oEl8RIlYotZOV1ehbLdJiqlq12LdO306S8UD0olorwtme4MpTuBx44a2cPnlC88LTDxWoxEHFmx6QsaY6HlILXkg7Jx6lihBKQUCnRcGOuhg1X6L9eae-Zy"/>
+<button class="absolute bottom-3 right-3 flex h-10 w-10 translate-y-4 items-center justify-center rounded-full bg-primary text-background-dark opacity-0 shadow-xl transition-all group-hover:translate-y-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+</div>
+<h4 class="truncate font-bold dark:text-white">Velvet Soul</h4>
+<p class="truncate text-sm text-slate-500 dark:text-slate-400">Deep Blue</p>
+</div>
+<!-- Album 5 -->
+<div class="group hidden flex-col rounded-xl bg-slate-100 p-4 transition-all hover:bg-slate-200 dark:bg-slate-900/50 dark:hover:bg-slate-800/80 xl:flex">
+<div class="relative mb-4 aspect-square w-full overflow-hidden rounded-lg shadow-lg">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Close up of vinyl record spinning" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD4yfOCQm0UTpoZuBKUWzd-LqS6_1Co7zQyyKn2lh2W8L6JrndoZHEEwlpf4Yso62RRDNLkhCTvyqA7dq8Z9y06z6pe2N1Ib_81AOIO79JVtMu_dVgVtnbGnJ-IDk6mBNgpvNkWq6Udk0aSqdud8CEjwVOG0gzF1MeqvzVw2sJMTzx7dkk7HQVI9sgGsXToZHPKPYEsotOlre7-3DxhstBeD2Hm61sk2n3ow1o18eHes2a3BXSQFrpEWOSWe51LWnoa_Mz4Uh_rE59"/>
+<button class="absolute bottom-3 right-3 flex h-10 w-10 translate-y-4 items-center justify-center rounded-full bg-primary text-background-dark opacity-0 shadow-xl transition-all group-hover:translate-y-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+</div>
+<h4 class="truncate font-bold dark:text-white">Static Pulse</h4>
+<p class="truncate text-sm text-slate-500 dark:text-slate-400">Analog Mind</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="mx-auto max-w-7xl px-6 py-24">
+<div class="relative overflow-hidden rounded-[2rem] bg-background-light dark:bg-[#1b3123] px-10 py-20 text-center border border-primary/20">
+<div class="absolute -top-24 -left-24 h-64 w-64 rounded-full bg-primary/20 blur-[80px]"></div>
+<div class="absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-primary/20 blur-[80px]"></div>
+<div class="relative z-10 mx-auto max-w-2xl">
+<h2 class="mb-6 text-4xl font-black tracking-tight text-slate-900 dark:text-white md:text-5xl">Ready to find your vibe?</h2>
+<p class="mb-10 text-lg text-slate-600 dark:text-slate-300">Join thousands of music lovers discovering hidden gems every day. Your next favorite album is just a click away.</p>
+<button class="mx-auto flex h-14 items-center justify-center gap-3 rounded-full bg-primary px-10 text-lg font-bold text-background-dark transition-all hover:scale-105 hover:shadow-[0_0_20px_rgba(29,185,84,0.4)]">
+<svg class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm5.508 17.302c-.216.354-.664.464-1.018.248-2.822-1.722-6.374-2.112-10.556-1.158-.404.092-.81-.158-.902-.562-.092-.404.158-.81.562-.902 4.576-1.046 8.514-.6 11.666 1.324.354.216.464.664.248 1.018zm1.472-3.256c-.272.442-.848.582-1.29.31-3.23-1.986-8.156-2.56-11.974-1.4c-.494.15-1.02-.128-1.17-.622-.15-.494.128-1.02.622-1.17 4.364-1.324 9.79-.672 13.502 1.612.442.272.582.848.31 1.29zm.126-3.4c-3.874-2.3-10.274-2.512-13.978-1.388-.594.18-1.23-.156-1.41-.75-.18-.594.156-1.23.75-1.41 4.258-1.294 11.332-1.036 15.794 1.612.534.318.708 1.014.39 1.548-.318.534-1.014.708-1.546.388z"></path>
+</svg>
+                            Get Started Now
+                        </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="border-t border-slate-200/10 py-12 dark:bg-background-dark">
+<div class="mx-auto max-w-7xl px-6">
+<div class="flex flex-col items-center justify-between gap-6 md:flex-row">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-2xl">album</span>
+<span class="text-lg font-bold text-slate-900 dark:text-white">AlbumPulse</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400">© 2024 AlbumPulse. Not affiliated with Spotify AB.</p>
+<div class="flex gap-6">
+<a class="text-sm text-slate-500 hover:text-primary dark:text-slate-400 transition-colors" href="#">Privacy Policy</a>
+<a class="text-sm text-slate-500 hover:text-primary dark:text-slate-400 transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

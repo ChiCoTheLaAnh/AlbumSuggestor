@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Recommendation History - AlbumPulse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1db954",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#122017",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 flex-shrink-0 bg-slate-50 dark:bg-slate-900/50 border-r border-slate-200 dark:border-primary/10 flex flex-col justify-between p-4">
+<div class="flex flex-col gap-8">
+<!-- Logo & User Profile -->
+<div class="flex items-center gap-3 px-2">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">album</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-bold leading-none">AlbumPulse</h1>
+<p class="text-primary text-xs font-medium mt-1">Premium Plan</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">magic_button</span>
+<span class="text-sm font-medium">Recommendations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">history</span>
+<span class="text-sm font-semibold">History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">library_music</span>
+<span class="text-sm font-medium">Library</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Actions -->
+<div class="flex flex-col gap-4">
+<div class="bg-primary/10 p-4 rounded-xl border border-primary/20">
+<p class="text-xs text-slate-600 dark:text-slate-300 mb-3">Get unlimited daily discovery runs</p>
+<button class="w-full bg-primary text-background-dark text-sm font-bold py-2 rounded-lg hover:brightness-110 transition-all">
+                        Upgrade Plan
+                    </button>
+</div>
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-2">
+<img alt="User avatar" class="size-8 rounded-full border border-primary/30" data-alt="Small circular user profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKLVQQNTafiSBUG5cd4KUs_axwquY8DgkV9MhKwzJ-G7eJiBS2cu-17ivgRBgkbwbi-iBPb0ROF0nLDW2wZEZMdjx6c377nVK2szpRod8JhDOM53uxNApbU86ujON6CVQetnZsPQuMufBhcVxbScn-kpesSOWFIjozwRNFrvBt5P5XBrVpfLcTLJnZb4pTlBDZ7q8gv4jqdWV-WHXOlHtXE16fpwCwPJU7bGhQrb0sqa4jUV0ddJU8cCPJ4YRMRKT8NwnS3uGohidb"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">Alex Reed</span>
+</div>
+<button class="text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-xl">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-8">
+<div class="max-w-5xl mx-auto">
+<!-- Header -->
+<header class="mb-8">
+<h2 class="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Recommendation History</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-2">Track and revisit your previous album discoveries and deep dives.</p>
+</header>
+<!-- Filters & Search -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800/50 border-none rounded-lg py-2.5 pl-10 pr-4 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 focus:ring-2 focus:ring-primary/50" placeholder="Search by date, artist or influence..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800/50 rounded-lg text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+                            Date Range
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800/50 rounded-lg text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                            Filter
+                        </button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="bg-white dark:bg-slate-900/30 rounded-xl border border-slate-200 dark:border-primary/10 overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/40 text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">
+<th class="px-6 py-4">Date &amp; Time</th>
+<th class="px-6 py-4">Recommendations</th>
+<th class="px-6 py-4">Primary Influence</th>
+<th class="px-6 py-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-primary/5">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="text-sm font-medium text-slate-900 dark:text-slate-200">Oct 24, 2023</div>
+<div class="text-xs text-slate-500">14:30 PM</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+                                        12 Albums
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded bg-slate-200 dark:bg-slate-800" data-alt="Artist influence placeholder icon">
+<img class="size-full rounded object-cover" data-alt="Radiohead band portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXQFXPZsMbHrdwlpfJsIxu85vcOqz-wnv2OyafCajBkRF1-KSeYxK-kaR1oixlhnd5xy6Boo4yz6HySwZC5UEaFIBz_tyneGg3bvptKn4ucXAIXA7ZTYk925hacU3iRu1MuOkoc2P5TGHBatVI9U4ZdSra4bQ4JDDgYgd9LRpYu4yDGHbI-IWHSCgz2OcdF9Vj20bowu0UZqXC8VnHbWu-xJGreWZ9yLi18Djhi4ZJ4o24FH9noxbz43KX9vGYC59Q2urxHpw-WlGx"/>
+</div>
+<span class="text-sm text-slate-700 dark:text-slate-300">Radiohead</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary text-sm font-bold hover:underline underline-offset-4">View Results</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="text-sm font-medium text-slate-900 dark:text-slate-200">Oct 22, 2023</div>
+<div class="text-xs text-slate-500">09:15 AM</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+                                        8 Albums
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded bg-slate-200 dark:bg-slate-800">
+<img class="size-full rounded object-cover" data-alt="Kendrick Lamar stage photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrGowcPGEepfwsBnNtS1Pkb09mhILQlfFTAIRNFZQK5e3tpXDR6NLbvYrr_ORuaHN6OeV-SP16e0iLGqJI0VmTSZPP_jfQrNi0xx0PYDqIQaDG1v_I7YD-DUxkEBq_Sjaj34yBWe4fdaX8RtT3HCA9MYlmTLULREbGaGDCqntd5DT-N95fIHRA2c5eIdrR_EBpWMfqHFWiuiH0TJ_yWpSMVICBzhbWbtXavuNYk-anhdD-Bc0uBf9vxH_abSfOMrTkZwoY6D5DHfxj"/>
+</div>
+<span class="text-sm text-slate-700 dark:text-slate-300">Kendrick Lamar</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary text-sm font-bold hover:underline underline-offset-4">View Results</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="text-sm font-medium text-slate-900 dark:text-slate-200">Oct 20, 2023</div>
+<div class="text-xs text-slate-500">21:45 PM</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+                                        15 Albums
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded bg-slate-200 dark:bg-slate-800">
+<img class="size-full rounded object-cover" data-alt="Pink Floyd psychedelic lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqKDXnNN15FEZzFxbga3ARnXfVy9vq2efCsGaDuIq9kR1PTNwvpjSFbw6Tc3qA_BB78fNNq3HifnWNTRfiKpdefkBEqe0wcn9RkjwJbUFRViF2xHL17A3xPH-ozm7b7NGTQ7ZsMeNL5jhcw0fuOEwH2xBVpPJvWtlZTjHP1cJTifaNKd75pXE2cGOrV1D1u6swndTnPa1Vmxb6NHxxJKhxvBo5RshhfDYRIaP1XX3-8dfgl0-j3W4_aQC7-ucXEDyh5KoAHyT2B8p5"/>
+</div>
+<span class="text-sm text-slate-700 dark:text-slate-300">Pink Floyd</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary text-sm font-bold hover:underline underline-offset-4">View Results</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="text-sm font-medium text-slate-900 dark:text-slate-200">Oct 18, 2023</div>
+<div class="text-xs text-slate-500">11:20 AM</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+                                        10 Albums
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded bg-slate-200 dark:bg-slate-800">
+<img class="size-full rounded object-cover" data-alt="Tame Impala colorful abstract wave" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGmEL1iH_A1ZxlP-u8ouJnXkAQNjhQY0uCX07GxtqSn-exoH5w_zUUPM-eBAdYzTlI2VTM4gRgvr83V-nz6eS-rg9_v1JB-YZvUbnvYeVnyXiTKznMLTNTlmb14HxykATlC20gpvN3SczPIfYzv4xAefO0FecDhFNFlK5Dg4J5k7CaH3ov2imbMMG0ZV-RKDUX4ohetvAaM5MZAfy9QZ9wMrlhSf_8oIJOqzN9nYlwJMF0FXe6dZUrwU__SzuLn2-FirrV1Rj6rz1F"/>
+</div>
+<span class="text-sm text-slate-700 dark:text-slate-300">Tame Impala</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary text-sm font-bold hover:underline underline-offset-4">View Results</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="text-sm font-medium text-slate-900 dark:text-slate-200">Oct 15, 2023</div>
+<div class="text-xs text-slate-500">18:05 PM</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+                                        20 Albums
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded bg-slate-200 dark:bg-slate-800">
+<img class="size-full rounded object-cover" data-alt="Daft Punk futuristic helmets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw3wozq2lPaAHdi1JLqpav4lQZYBwYr1iZAI0AYpsjciUg1fbz12AXSWDrJHUQ3a_wlf-nYYa7JkdgRUFtMZO44yKKdtFCTiKP0sQp-b1q6g2J-BUGvspsCNNc6oCODpDxOJJyM0m8QDOEAsPg7FZglRcSngyQeagmWgoNGNUuQEX-jZY-hegmxV7TKDkjs5wuxh0_T1hmex4YLa9njD_aG8JB_u1tkv6HLntwBL4a7_PB8LX9tuJTvDUHsHBcAZ83feHNog_eLhUa"/>
+</div>
+<span class="text-sm text-slate-700 dark:text-slate-300">Daft Punk</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary text-sm font-bold hover:underline underline-offset-4">View Results</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/20 border-t border-slate-100 dark:border-primary/5 flex items-center justify-between">
+<p class="text-xs text-slate-500 dark:text-slate-400">Showing 1 to 5 of 24 results</p>
+<div class="flex gap-1">
+<button class="p-2 rounded-lg text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors disabled:opacity-50">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="size-8 rounded-lg bg-primary text-background-dark text-xs font-bold">1</button>
+<button class="size-8 rounded-lg text-slate-600 dark:text-slate-400 text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">2</button>
+<button class="size-8 rounded-lg text-slate-600 dark:text-slate-400 text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">3</button>
+<button class="p-2 rounded-lg text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer / Tips -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-4 rounded-xl border border-slate-200 dark:border-primary/10 bg-white/50 dark:bg-slate-900/10">
+<div class="text-primary mb-2">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<h4 class="text-sm font-bold mb-1">Weekly Insight</h4>
+<p class="text-xs text-slate-500">Your discovery rate is up 15% this week. You discovered 42 new tracks!</p>
+</div>
+<div class="p-4 rounded-xl border border-slate-200 dark:border-primary/10 bg-white/50 dark:bg-slate-900/10">
+<div class="text-primary mb-2">
+<span class="material-symbols-outlined">star</span>
+</div>
+<h4 class="text-sm font-bold mb-1">Top Influence</h4>
+<p class="text-xs text-slate-500">Radiohead remains your most consistent recommendation seed this month.</p>
+</div>
+<div class="p-4 rounded-xl border border-slate-200 dark:border-primary/10 bg-white/50 dark:bg-slate-900/10">
+<div class="text-primary mb-2">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<h4 class="text-sm font-bold mb-1">New Feature</h4>
+<p class="text-xs text-slate-500">Try our new 'Deep Dive' mode for even more precise genre mapping.</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Favorites - AlbumPulse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1db954",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#122017",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Spline Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 bg-background-light dark:bg-background-dark border-r border-primary/10 flex flex-col justify-between p-4 shrink-0">
+<div class="flex flex-col gap-8">
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined font-bold">album</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-none">AlbumPulse</h1>
+<p class="text-primary text-xs font-medium">Premium Member</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-sm font-medium">Discover</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined filled-icon">favorite</span>
+<span class="text-sm font-medium">Favorites</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">library_music</span>
+<span class="text-sm font-medium">Playlists</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<div class="p-4 bg-primary/10 rounded-xl border border-primary/20">
+<p class="text-xs text-primary font-bold uppercase tracking-wider mb-1">Weekly Insight</p>
+<p class="text-sm text-slate-300">You've discovered 12 new synthwave gems this week.</p>
+</div>
+<button class="w-full bg-primary text-background-dark font-bold py-2.5 rounded-lg hover:brightness-110 transition-all text-sm">
+                    Upgrade Plan
+                </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Header Section -->
+<header class="p-8 pb-4 flex flex-col gap-6">
+<div class="flex items-end justify-between">
+<div>
+<h2 class="text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tight">Your Favorites</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Manage and listen to your curated selection of top albums.</p>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span class="text-sm font-bold">Discover More</span>
+</button>
+</div>
+<!-- Search and Filters -->
+<div class="flex flex-wrap items-center gap-4">
+<div class="flex-1 min-w-[300px] relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800/50 border-none rounded-xl py-3 pl-11 pr-4 focus:ring-2 focus:ring-primary text-slate-100 placeholder:text-slate-500" placeholder="Search your saved albums..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/50 text-slate-300 text-sm font-medium hover:bg-slate-800">
+<span>Sort: Recently Added</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/50 text-slate-300 text-sm font-medium hover:bg-slate-800">
+<span>Genre: All</span>
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Scrollable Album Grid -->
+<section class="flex-1 overflow-y-auto p-8 pt-2">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Album Card 1 -->
+<div class="group bg-slate-100 dark:bg-slate-800/40 rounded-xl p-4 border border-transparent hover:border-primary/30 hover:bg-slate-800/60 transition-all flex flex-col gap-4">
+<div class="relative aspect-square rounded-lg overflow-hidden shadow-xl">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern neon album cover art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDS-2Vp1jPbln-qT0FVt_v06x8K6KRaybm0K2kByDAPAE_OL_UFEAWDMJ0qWSM-DVgvsNrGDS-k_Et-STwPptYbSRlpxj4vCbLksFooHd1S92lBFsfwMmeJDRkf4nEuOoZwpeWFano0QLxHsa_6WrOFhMtDBVIQnqYohePM7rC2apo_G8HbnCx8STbg3Lh_qOLaUQDwRf4moWhr9AijSs_GvGXTdlF-C556RGUry-P78fQdpV26CLMEgOx4q9Krovx02zAPK10XgGjV"/>
+<button class="absolute top-3 right-3 w-10 h-10 rounded-full bg-background-dark/80 backdrop-blur-sm flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined filled-icon">favorite</span>
+</button>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-100 font-bold text-lg truncate">Midnight City</h3>
+<p class="text-slate-400 text-sm">The Midnight • 2021</p>
+<p class="text-primary/70 text-xs font-medium mt-1">Electronic / Synthwave</p>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary py-2 rounded-lg text-background-dark font-bold text-sm hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px] filled-icon">play_arrow</span>
+                            Play on Spotify
+                        </button>
+</div>
+<!-- Album Card 2 -->
+<div class="group bg-slate-100 dark:bg-slate-800/40 rounded-xl p-4 border border-transparent hover:border-primary/30 hover:bg-slate-800/60 transition-all flex flex-col gap-4">
+<div class="relative aspect-square rounded-lg overflow-hidden shadow-xl">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Dreamy indie pop album cover art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCG3gqD93peQulXlxZQ-p57ykmhQQbJAwc7o2D_T5F_uKSJhjYxsQ_0i2g-uOhZisbkFEqimSaL9jflHf3ew7_1uDWln7Cik9ds010dcqZKiAYWwnSeojHfrx_c9WxdZhe_t3gplPuK_i_I5tH_uYqfMs7VSzc2cbJdYTVLdl89QfBCmnAXLJ9x_DfoKMHqIutoSra-WQpcjKanDyaQiBlXBk9WuI6kkeU76t3aKIYb65Ca_t8SbLf7F9VJy9R9M51rIqPGOZ1aydH"/>
+<button class="absolute top-3 right-3 w-10 h-10 rounded-full bg-background-dark/80 backdrop-blur-sm flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined filled-icon">favorite</span>
+</button>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-100 font-bold text-lg truncate">Lunar Echoes</h3>
+<p class="text-slate-400 text-sm">Echoes • 2022</p>
+<p class="text-primary/70 text-xs font-medium mt-1">Indie Pop</p>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary py-2 rounded-lg text-background-dark font-bold text-sm hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px] filled-icon">play_arrow</span>
+                            Play on Spotify
+                        </button>
+</div>
+<!-- Album Card 3 -->
+<div class="group bg-slate-100 dark:bg-slate-800/40 rounded-xl p-4 border border-transparent hover:border-primary/30 hover:bg-slate-800/60 transition-all flex flex-col gap-4">
+<div class="relative aspect-square rounded-lg overflow-hidden shadow-xl">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Vibrant jazz record cover art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMf8xiYh5zExFS-bhLz1wvByniEF8m25pxloO11U5_lHMbiSaukGmzvoH8nnycYGrS6BFfWs4vW5sd8T2Onwr3_ouZW44ChjAyEx26tFXnN5oVJb6xGuZAJb8_lpPgOzTAbAmnEByBGe_H0V5ai21VfPEYdmdS6u1Bqk_dVAOztAaOCn27q3TWnNkbuByfP_JxDNad21AJRFl6wB0-wru_5O3gIVfaWtRNrG9A5TN-1eEv4miwcfcLi1Gup7e195vDZOUUf6vLMQqD"/>
+<button class="absolute top-3 right-3 w-10 h-10 rounded-full bg-background-dark/80 backdrop-blur-sm flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined filled-icon">favorite</span>
+</button>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-100 font-bold text-lg truncate">Velvet Sky</h3>
+<p class="text-slate-400 text-sm">Velvet • 2019</p>
+<p class="text-primary/70 text-xs font-medium mt-1">Modern Jazz</p>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary py-2 rounded-lg text-background-dark font-bold text-sm hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px] filled-icon">play_arrow</span>
+                            Play on Spotify
+                        </button>
+</div>
+<!-- Album Card 4 -->
+<div class="group bg-slate-100 dark:bg-slate-800/40 rounded-xl p-4 border border-transparent hover:border-primary/30 hover:bg-slate-800/60 transition-all flex flex-col gap-4">
+<div class="relative aspect-square rounded-lg overflow-hidden shadow-xl">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Alternative rock stage lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVB7ZWd2Tc5FiChF_X-yhHcq2QfhGt6CaxvEU4PAqFN6bpP4WsS8rbcUI0KrUP9797xjLzZVL6SZlhmXVdNKe0IWO684HIEy3PYFjAWHBD89KTAGNT3w1hKVaXvqZ1c7_7rTbUX21Fe2p79hum08WaKu_ii0bIx2yytmuhfK680dIRHuaRxqLvlprW72yn0X89x843Jv38e6hsPSm6102MvQY6Mo40qE8PB0SXUqSIgWXobLygVDfkXoOALECzao0x69CTO0Lq_Hc_"/>
+<button class="absolute top-3 right-3 w-10 h-10 rounded-full bg-background-dark/80 backdrop-blur-sm flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined filled-icon">favorite</span>
+</button>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-100 font-bold text-lg truncate">Silent Storm</h3>
+<p class="text-slate-400 text-sm">Stormy • 2023</p>
+<p class="text-primary/70 text-xs font-medium mt-1">Alternative Rock</p>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary py-2 rounded-lg text-background-dark font-bold text-sm hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px] filled-icon">play_arrow</span>
+                            Play on Spotify
+                        </button>
+</div>
+<!-- Album Card 5 -->
+<div class="group bg-slate-100 dark:bg-slate-800/40 rounded-xl p-4 border border-transparent hover:border-primary/30 hover:bg-slate-800/60 transition-all flex flex-col gap-4">
+<div class="relative aspect-square rounded-lg overflow-hidden shadow-xl">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Abstract colorful light streaks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzdyoYB0dsOm1S5jMe5HRHwz_i14gbFrj-j4-OfcRxMbX9QQXsgF1RSh8GaOEI7Y9Xn2Sa66EJ6P0gjh19n4YguPXnoadnhiabFLJVxUfznp0msVsCiCqXbXmusa0RptPsZ2VbZomfWQzswWi83xQJEdn7ujOiYXCr-mX2GMkvRwy0UCOh6gQd2IotGOnH1K3TdbuPXtm9wSzIIKsjs8pnWvhw3exG-0yWosZjf_s9adJG0h-Gw5Gr0cop4TXldJ7h0UTneDvefK7X"/>
+<button class="absolute top-3 right-3 w-10 h-10 rounded-full bg-background-dark/80 backdrop-blur-sm flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined filled-icon">favorite</span>
+</button>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-100 font-bold text-lg truncate">Neon Nights</h3>
+<p class="text-slate-400 text-sm">Nightcall • 2020</p>
+<p class="text-primary/70 text-xs font-medium mt-1">Synthwave</p>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary py-2 rounded-lg text-background-dark font-bold text-sm hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px] filled-icon">play_arrow</span>
+                            Play on Spotify
+                        </button>
+</div>
+<!-- Album Card 6 -->
+<div class="group bg-slate-100 dark:bg-slate-800/40 rounded-xl p-4 border border-transparent hover:border-primary/30 hover:bg-slate-800/60 transition-all flex flex-col gap-4">
+<div class="relative aspect-square rounded-lg overflow-hidden shadow-xl">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Golden sunrise country pop aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQAzflc-IFbsxRX1wEdbkKsnCVFXB5tP_QRlH4cppf69FSn1seR6qiQOr8VVkGL_ObhYJ7wGUTqlEsjiKlA-0zK4tbMjoBTUClqkHbTk54jtGVLSKwzl1nGk9PlwmDIRafYAOX94unM09Au7ycpaDA45-HEcrYuGtSjoys3So_t64VikGhNq6qt3inEh8O4sKT_JrD4nOjnRg66bZL5l9E8LbYf2J_BuinV1IVIBlfccSqGonQ4RtoMIkpjjUM09UQJIjI-r_apEUu"/>
+<button class="absolute top-3 right-3 w-10 h-10 rounded-full bg-background-dark/80 backdrop-blur-sm flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined filled-icon">favorite</span>
+</button>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-100 font-bold text-lg truncate">Golden Hour</h3>
+<p class="text-slate-400 text-sm">Kacey Musgraves • 2018</p>
+<p class="text-primary/70 text-xs font-medium mt-1">Country Pop</p>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary py-2 rounded-lg text-background-dark font-bold text-sm hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px] filled-icon">play_arrow</span>
+                            Play on Spotify
+                        </button>
+</div>
+<!-- Album Card 7 -->
+<div class="group bg-slate-100 dark:bg-slate-800/40 rounded-xl p-4 border border-transparent hover:border-primary/30 hover:bg-slate-800/60 transition-all flex flex-col gap-4">
+<div class="relative aspect-square rounded-lg overflow-hidden shadow-xl">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist geometric art cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADiZ3QHkSH1maCkxKAK3yBGISz4bMDvK0vv0-w8PVmmpZNzr_6JRCWx15DDLhgIQO3_Mowr3t6Y17-4XYnrOI3nKMh8mGKqNd41xUa6TpOwuiJX17uaqZDUzPEXFjIetFO3EJPg8GC6XxotDR5C45CR1lcO-uQfCa2btVyWPMrx_O6VGg_MYJ6XNoWZco2UHyDtwhDQfzrmQUsSCtXoMFgAMBgcOI69QeuWt5C9KuSc12NESoqkYICNVmcbaVM1Ayz2eN3R4PWXVEd"/>
+<button class="absolute top-3 right-3 w-10 h-10 rounded-full bg-background-dark/80 backdrop-blur-sm flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined filled-icon">favorite</span>
+</button>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-100 font-bold text-lg truncate">Electric Dreams</h3>
+<p class="text-slate-400 text-sm">Synthwave • 2021</p>
+<p class="text-primary/70 text-xs font-medium mt-1">Electronic</p>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary py-2 rounded-lg text-background-dark font-bold text-sm hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px] filled-icon">play_arrow</span>
+                            Play on Spotify
+                        </button>
+</div>
+<!-- Album Card 8 -->
+<div class="group bg-slate-100 dark:bg-slate-800/40 rounded-xl p-4 border border-transparent hover:border-primary/30 hover:bg-slate-800/60 transition-all flex flex-col gap-4">
+<div class="relative aspect-square rounded-lg overflow-hidden shadow-xl">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Moody urban landscape photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq8Yz8JzZNhZnFfpfFwFZhYfISvpGAP_4ZunhtEf7KieStoQ4MBh-0OVkexUsRbJ19V1rlBPOPZcUMV-Qzwghb_LKrbPoE9QQrywOE1-CvO2zFNkYpuFd5kX_MTlaop9RgxrQVPLtg4Rsc0ZjPznN-yje3rXRo39cpWScVOfKXLYcabZsyZRhputAJ37IgI1FLjVPt78kXGSrDVlBp2S4plke7mvzzrh7Ctdey7hKT7ZQ5zGjczrnGSFI81Q-kuvP0r-imy9V4ZndA"/>
+<button class="absolute top-3 right-3 w-10 h-10 rounded-full bg-background-dark/80 backdrop-blur-sm flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined filled-icon">favorite</span>
+</button>
+</div>
+<div class="flex flex-col flex-1">
+<h3 class="text-slate-100 font-bold text-lg truncate">Urban Jungle</h3>
+<p class="text-slate-400 text-sm">Wild • 2022</p>
+<p class="text-primary/70 text-xs font-medium mt-1">Alternative</p>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary py-2 rounded-lg text-background-dark font-bold text-sm hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[20px] filled-icon">play_arrow</span>
+                            Play on Spotify
+                        </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Current Player Mini (Consistent with app feel) -->
+<div class="fixed bottom-0 left-64 right-0 h-20 bg-background-dark/80 backdrop-blur-md border-t border-primary/10 flex items-center justify-between px-8">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded bg-slate-800 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Current playing album thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAat3TVzt64UUSP-nlgG5gDxjqcpyhMq0WjHIPBB_nMXKtlWZ13ovhYYE1il1LczoHQuC50bxyNf9Gv60Mpi_g2Art4vsAXXkLq0Xje1xBw-QCPdpi7IsfudBtas-lL8W79bSqgNmVSyWr5gTzpnSz6tSuEkYq0o1ZoD6E2KydDwkw0DHWTRXkEhvbbp301219wFW1nQ9KA5Nqm4BQZKwErV6edCCbFbymCBwt-cMvUcfckb0SHLye4OR2jfqtAhlNw0T6fUfZLyyiv"/>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-100 leading-tight">Midnight City</h4>
+<p class="text-xs text-slate-400">The Midnight</p>
+</div>
+<button class="text-primary ml-2">
+<span class="material-symbols-outlined filled-icon text-[20px]">favorite</span>
+</button>
+</div>
+<div class="flex flex-col items-center gap-1 w-1/3">
+<div class="flex items-center gap-6">
+<button class="text-slate-400 hover:text-slate-100"><span class="material-symbols-outlined">shuffle</span></button>
+<button class="text-slate-100"><span class="material-symbols-outlined">skip_previous</span></button>
+<button class="w-10 h-10 rounded-full bg-slate-100 text-background-dark flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined filled-icon">pause</span>
+</button>
+<button class="text-slate-100"><span class="material-symbols-outlined">skip_next</span></button>
+<button class="text-slate-400 hover:text-slate-100"><span class="material-symbols-outlined">repeat</span></button>
+</div>
+<div class="w-full flex items-center gap-2">
+<span class="text-[10px] text-slate-500">1:42</span>
+<div class="flex-1 h-1 bg-slate-800 rounded-full overflow-hidden">
+<div class="w-1/3 h-full bg-primary"></div>
+</div>
+<span class="text-[10px] text-slate-500">4:03</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-400">volume_up</span>
+<div class="w-24 h-1 bg-slate-800 rounded-full overflow-hidden">
+<div class="w-1/2 h-full bg-slate-400"></div>
+</div>
+<span class="material-symbols-outlined text-slate-400">open_in_full</span>
+</div>
+</div>
+</div>
+</body></html>
